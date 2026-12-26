@@ -23,6 +23,10 @@ The engine is designed around a clean separation of concerns:
 
 New strategies can be plugged in by overriding the on_bar method. The core engine never needs to change.
 
+**Order Execution**
+
+To avoid lookahead bias, strategies never trade directly. When a strategy sees a signal at a bar's close, it places a pending order, and the engine fills that order at the **next bar's open price**. Position size is calculated at the fill price. An order placed on the final bar is never filled.
+
 **Requirements**
 
 - Python 3.10+
@@ -37,8 +41,6 @@ pip install pandas yfinance matplotlib
 **Known Limitations**
 
 The project is in active development. Current limitations I'm aware of:
-
-- **Look ahead bias**. Trades currently execute at the closing price of the bar that generated the signal, which introduces mild lookahead bias. Next planned change is to execute fills at the following bar's open price.
 
 - **No transaction costs**. Commissions and fees are not yet modeled. Adding even a modest 0.1% per-trade cost meaningfully impacts strategy returns and will be added.
 
