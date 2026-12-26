@@ -33,10 +33,27 @@ To avoid lookahead bias, strategies never trade directly. When a strategy sees a
 - pandas
 - yfinance
 - matplotlib
+- fastapi and uvicorn (only for the service)
 
 Install dependencies:
 
-pip install pandas yfinance matplotlib
+pip install pandas yfinance matplotlib fastapi uvicorn
+
+**Running it as a service**
+
+Backtests can also be submitted over HTTP. The API puts each job in a queue (a SQLite table), worker processes run them, and the results are saved for you to fetch.
+
+Start each of these in its own terminal:
+
+    uvicorn api:app
+    python worker.py
+
+Run `python worker.py` in more terminals to add workers. Then open http://127.0.0.1:8000/docs to try it:
+
+- `POST /jobs` submits a backtest and returns a job id
+- `GET /jobs/{id}` returns the job's status, plus its result once it's done
+
+Run the tests with `python -m pytest` (needs pytest and httpx).
 
 **Known Limitations**
 
