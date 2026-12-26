@@ -1,8 +1,10 @@
 from contextlib import asynccontextmanager
 from datetime import date
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 import jobs
@@ -64,6 +66,10 @@ async def lifespan(app):
     yield
 
 app = FastAPI(title="Backtester", lifespan=lifespan)
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).parent / "index.html")   #the web page
 
 @app.post("/jobs", status_code=202)   #202 means "accepted, but not done yet"
 def submit_job(job: AnyJob):

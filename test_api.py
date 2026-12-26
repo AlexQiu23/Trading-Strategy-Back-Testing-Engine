@@ -29,6 +29,11 @@ def test_submit_then_get(client):
     assert job["status"] == "done"
     assert job["result"] == {"final_value": 100}
 
+def test_home_page(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "<title>Backtester</title>" in response.text
+
 def test_unknown_job(client):
     assert client.get("/jobs/999").status_code == 404
 

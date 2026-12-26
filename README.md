@@ -43,12 +43,15 @@ pip install pandas yfinance matplotlib fastapi uvicorn
 
 Backtests can also be submitted over HTTP. The API puts each job in a queue (a SQLite table), worker processes run them, and the results are saved for you to fetch.
 
-Start each of these in its own terminal:
+Start the server and a worker together (Ctrl+C stops both):
 
-    uvicorn api:app
-    python worker.py
+    python start.py
 
-Run `python worker.py` in more terminals to add workers. Then open http://127.0.0.1:8000/docs to try it:
+Or run them in separate terminals with `python -m uvicorn api:app` and `python worker.py`. Run `python worker.py` in more terminals to add workers.
+
+Then open http://127.0.0.1:8000 to run backtests from the web page.
+
+The page uses these two endpoints, which you can also try at http://127.0.0.1:8000/docs:
 
 - `POST /jobs` submits a backtest and returns a job id
 - `GET /jobs/{id}` returns the job's status, plus its result once it's done

@@ -20,7 +20,7 @@ def run_job(spec):
     p = portfolio.Portfolio(starting_cash)      #new portfolio every time, so jobs never share cash or positions
     s = STRATEGIES[name](p, **spec["params"])   #** turns {"short_window": 20} into short_window=20
 
-    backtest.backtest(ticker, s, spec["start"], spec["end"])
+    df = backtest.backtest(ticker, s, spec["start"], spec["end"])
 
     if len(p.equity_curve) == 0:                #no price data means the loop in backtest() never ran
         raise ValueError(f"No price data for {ticker} between {spec['start']} and {spec['end']}")
@@ -30,6 +30,7 @@ def run_job(spec):
         "final_value": round(final_value, 2),
         "total_return_pct": round((final_value - starting_cash) / starting_cash * 100, 2),
         "equity_curve": p.equity_curve,
+        "dates": [day.strftime("%Y-%m-%d") for day in df.index],   #one date per equity value
     }
 
 if __name__ == "__main__":

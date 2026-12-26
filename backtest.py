@@ -20,6 +20,8 @@ def backtest(ticker, strategy, start, end):
         #The equity curve will have a flat line at the start, then start moving
         #once your strategy begins making trades.
 
+    return df   #so the caller knows which dates the equity curve covers
+
 
 def execute_order(portfolio, order, price):
     action, ticker = order[0], order[1]
